@@ -1,0 +1,120 @@
+Section 1: Basic SELECT-Based PL/SQL Programs
+
+1. Display employee name and salary for a given employee number.
+SQL> DECLARE
+  2  A EMP1.ENAME%TYPE;
+  3  ESAL EMP1.ENAME%TYPE;
+  4  VIN  EMP1.EMPNO%TYPE:=&ENTER_THE_EMPNO;
+  5  BEGIN
+  6  SELECT ENAME,SAL INTO A,ESAL FROM EMP1 WHERE EMPNO=VIN;
+  7  DBMS_OUTPUT.PUT_LINE(A||' '||ESAL);
+  8  END;
+  9  /
+Enter value for enter_the_empno: 7521
+old   4: VIN  EMP1.EMPNO%TYPE:=&ENTER_THE_EMPNO;
+new   4: VIN  EMP1.EMPNO%TYPE:=7521;
+WARD 1250
+
+2. Display all details of an employee whose job title is entered by the user.
+SQL> DECLARE
+  2  DEETAILS EMP1%ROWTYPE;
+  3  EJOB EMP1.JOB%TYPE:='&ENTERTHE_JOB';
+  4  BEGIN
+  5  SELECT * INTO DEETAILS FROM EMP1 WHERE JOB=EJOB;
+  6  DBMS_OUTPUT.PUT_LINE(DEETAILS.ENAME|' '|DEETAILS.JOB|' '|DEETAILS.DEPTNO|' '|DEETAILS.SAL);
+  7  END;
+  8  /
+Enter value for enterthe_job: PRESIDENT
+old   3: EJOB EMP1.JOB%TYPE:='&ENTERTHE_JOB';
+new   3: EJOB EMP1.JOB%TYPE:='PRESIDENT';
+KING PRESIDENT 10 5000
+
+
+3. Fetch and print employee names working in a given department number.
+SQL> DECLARE
+  2  VENAME EMP1.ENAME%TYPE;
+  3  VDENO EMP1.DEPTNO%TYPE:=&ENTER_DEPNO;
+  4  BEGIN
+  5  SELECT ENAME INTO VENAME FROM EMP1 WHERE DEPTNO=VDENO;
+  6  DBMS_OUTPUT.PUT_LINE(VENAME);
+  7  END;
+  8  /
+
+4. Display employee name and annual salary (salary * 12).
+SQL> DECLARE
+  2  EN EMP1.ENAME%TYPE;
+  3  ASAL EMP1.SAL%TYPE;
+  4  BEGIN
+  5  SELECT ENAME,SAL*12 INTO EN,ASAL FROM EMP1 WHERE EMPNO=7902;
+  6  DBMS_OUTPUT.PUT_LINE(EN||' '||ASAL);
+  7  END;
+  8  /
+FORD 36000
+
+5. Display the employee having the highest salary in the EMP table.
+SQL> DECLARE
+  2  EN EMP1.ENAME%TYPE;
+  3  BEGIN
+  4  SELECT ENAME INTO EN FROM EMP1 WHERE SAL=(SELECT MAX(SAL) FROM EMP1);
+  5  DBMS_OUTPUT.PUT_LINE(EN);
+  6  END;
+  7  /
+KING
+
+6. Display the employee name and job whose commission is NULL.
+SQL> DECLARE
+  2      EN EMP1.ENAME%TYPE;
+  3      EJ EMP1.JOB%TYPE;
+  4  BEGIN
+  5      SELECT ENAME, JOB
+  6      INTO EN, EJ
+  7      FROM EMP1
+  8      WHERE COMM IS NULL
+  9        AND ROWNUM = 1;
+ 10
+ 11      DBMS_OUTPUT.PUT_LINE(EN || ' ' || EJ);
+ 12  END;
+ 13  /
+KING PRESIDENT
+
+7. Display employee names whose salary is greater than 3000.
+SQL> DECLARE
+  2  EN EMP1.ENAME%TYPE;
+  3  BEGIN
+  4  SELECT ENAME INTO EN FROM EMP1 WHERE SAL>3000 AND ROWNUM=1;
+  5  DBMS_OUTPUT.PUT_LINE(EN);
+  6  END;
+  7  /
+KING
+
+8. Count total number of employees in the EMP table.
+
+SQL> DECLARE
+  2  CNT EMP1.EMPNO%TYPE;
+  3  BEGIN
+  4  SELECT COUNT(EMPNO) INTO CNT FROM EMP1;
+  5  DBMS_OUTPUT.PUT_LINE(CNT);
+  6  END;
+  7  /
+14
+9. Display the average salary of all employees.
+
+SQL> DECLARE
+  2  AVS EMP1.SAL%TYPE;
+  3  BEGIN
+  4  SELECT AVG(SAL) INTO AVS FROM EMP1;
+  5  DBMS_OUTPUT.PUT_LINE(AVS);
+  6  END;
+  7  /
+2073.21
+
+10. Display employee name and department name using JOIN between EMP and DEPT.
+QL> DECLARE
+  2  EN EMP1.ENAME%TYPE;
+  3  DN DEPT.DNAME%TYPE;
+  4  BEGIN
+  5  SELECT ENAME,DNAME INTO EN ,DN FROM EMP1,DEPT WHERE EMP1.DEPTNO=DEPT.DEPTNO AND ROWNUM=1;
+  6  DBMS_OUTPUT.PUT_LINE(EN||' '||DN);
+  7  END;
+  8  /
+KING ACCOUNTING
